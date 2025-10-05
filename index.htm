@@ -1,0 +1,814 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Dearest - A Love Confession</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Playfair Display', serif;
+            color: #fff;
+            overflow: hidden;
+            height: 100vh;
+            position: relative;
+            background: linear-gradient(to bottom, #1a2980, #26d0ce, #ff7e5f, #feb47b);
+            animation: sunsetSky 40s ease-in-out infinite;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        @keyframes sunsetSky {
+            0% {
+                background: linear-gradient(to bottom, #1a2980 0%, #26d0ce 30%, #ff7e5f 60%, #feb47b 100%);
+            }
+            25% {
+                background: linear-gradient(to bottom, #1a2980 0%, #26d0ce 25%, #ff7e5f 55%, #feb47b 90%);
+            }
+            50% {
+                background: linear-gradient(to bottom, #1a2980 0%, #26d0ce 20%, #ff7e5f 50%, #feb47b 80%);
+            }
+            75% {
+                background: linear-gradient(to bottom, #1a2980 0%, #26d0ce 15%, #ff7e5f 45%, #feb47b 70%);
+            }
+            100% {
+                background: linear-gradient(to bottom, #1a2980 0%, #26d0ce 10%, #ff7e5f 40%, #feb47b 60%);
+            }
+        }
+
+        .sun {
+            position: fixed;
+            top: 5%;
+            right: 10%;
+            width: 120px;
+            height: 120px;
+            background: radial-gradient(circle at 30% 30%, #FFD700 0%, #FFA500 40%, #FF8C00 70%, #FF4500 100%);
+            border-radius: 50%;
+            animation: sunDescent 40s ease-in-out infinite;
+            box-shadow: 
+                0 0 60px #FFD700,
+                0 0 100px rgba(255, 215, 0, 0.5),
+                inset 0 0 20px rgba(255, 255, 255, 0.3);
+            z-index: 1;
+            filter: blur(0.5px);
+        }
+
+        @keyframes sunDescent {
+            0% {
+                transform: translate(0, 0) scale(1);
+                opacity: 1;
+            }
+            25% {
+                transform: translate(-10vw, 20vh) scale(0.95);
+                opacity: 0.95;
+                filter: hue-rotate(10deg);
+            }
+            50% {
+                transform: translate(-20vw, 40vh) scale(0.9);
+                opacity: 0.9;
+                filter: hue-rotate(20deg);
+            }
+            75% {
+                transform: translate(-30vw, 60vh) scale(0.85);
+                opacity: 0.85;
+                filter: hue-rotate(30deg);
+            }
+            100% {
+                transform: translate(-40vw, 80vh) scale(0.8);
+                opacity: 0.8;
+                filter: hue-rotate(40deg);
+            }
+        }
+
+        .clouds {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 2;
+            pointer-events: none;
+        }
+
+        .cloud {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            filter: blur(5px);
+            animation: cloudMove 60s linear infinite;
+        }
+
+        .cloud:nth-child(1) {
+            width: 200px;
+            height: 60px;
+            top: 10%;
+            left: -200px;
+            animation-delay: 0s;
+        }
+
+        .cloud:nth-child(2) {
+            width: 300px;
+            height: 100px;
+            top: 25%;
+            left: -300px;
+            animation-delay: 10s;
+        }
+
+        .cloud:nth-child(3) {
+            width: 250px;
+            height: 80px;
+            top: 40%;
+            left: -250px;
+            animation-delay: 20s;
+        }
+
+        .cloud:nth-child(4) {
+            width: 180px;
+            height: 70px;
+            top: 60%;
+            left: -180px;
+            animation-delay: 30s;
+        }
+
+        @keyframes cloudMove {
+            0% {
+                transform: translateX(0);
+            }
+            100% {
+                transform: translateX(calc(100vw + 400px));
+            }
+        }
+
+        .stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .star {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle 4s infinite;
+        }
+
+        .star:nth-child(1) {
+            width: 2px;
+            height: 2px;
+            top: 15%;
+            left: 20%;
+            animation-delay: 0s;
+        }
+
+        .star:nth-child(2) {
+            width: 1px;
+            height: 1px;
+            top: 25%;
+            left: 50%;
+            animation-delay: 1s;
+        }
+
+        .star:nth-child(3) {
+            width: 1.5px;
+            height: 1.5px;
+            top: 40%;
+            left: 70%;
+            animation-delay: 2s;
+        }
+
+        .star:nth-child(4) {
+            width: 2px;
+            height: 2px;
+            top: 60%;
+            left: 30%;
+            animation-delay: 3s;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.2; }
+            50% { opacity: 1; }
+        }
+
+        .container {
+            position: relative;
+            width: 90%;
+            max-width: 700px;
+            height: 80vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            z-index: 3;
+            overflow: hidden;
+            backdrop-filter: blur(5px);
+            border-radius: 20px;
+            background: rgba(0, 0, 0, 0.2);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            padding: 20px;
+        }
+
+        .segment {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 30px;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 1s ease, transform 1s ease;
+            pointer-events: none;
+        }
+
+        .segment.active {
+            opacity: 1;
+            transform: translateY(0);
+            pointer-events: all;
+        }
+
+        .segment h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 3.5em;
+            margin-bottom: 30px;
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.3);
+            letter-spacing: 1px;
+            background: linear-gradient(to right, #fff, #ffdde1);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .segment p {
+            font-size: 1.4em;
+            line-height: 1.8;
+            margin-bottom: 40px;
+            text-shadow: 1px 1px 4px rgba(0,0,0,0.3);
+            max-width: 90%;
+            font-weight: 400;
+        }
+
+        .btn {
+            background: rgba(255,255,255,0.15);
+            border: 2px solid rgba(255,255,255,0.5);
+            color: #fff;
+            padding: 15px 30px;
+            font-size: 1.2em;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            backdrop-filter: blur(10px);
+            font-family: 'Playfair Display', serif;
+            margin-top: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: 0.5s;
+        }
+
+        .btn:hover {
+            background: rgba(255,255,255,0.25);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+
+        .btn:hover::before {
+            left: 100%;
+        }
+
+        .agree-btn {
+            background: linear-gradient(135deg, #ff6b6b, #ee5a24);
+            border: none;
+            font-size: 1.4em;
+            padding: 18px 35px;
+            margin-top: 30px;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .agree-btn:hover {
+            background: linear-gradient(135deg, #ee5a24, #ff6b6b);
+            transform: translateY(-3px);
+            box-shadow: 0 12px 25px rgba(238, 90, 36, 0.4);
+        }
+
+        .progress-dots {
+            display: flex;
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 4;
+        }
+
+        .dot {
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            margin: 0 8px;
+            transition: all 0.4s ease;
+            cursor: pointer;
+            border: 2px solid transparent;
+        }
+
+        .dot.active {
+            background: rgba(255, 255, 255, 0.9);
+            transform: scale(1.3);
+            border: 2px solid rgba(255, 255, 255, 0.5);
+        }
+
+        .music-control {
+            position: fixed;
+            top: 25px;
+            right: 25px;
+            z-index: 10;
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 50%;
+            width: 55px;
+            height: 55px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            cursor: pointer;
+            transition: all 0.4s ease;
+        }
+
+        .music-control:hover {
+            background: rgba(255, 255, 255, 0.25);
+            transform: scale(1.1);
+        }
+
+        .music-control svg {
+            width: 26px;
+            height: 26px;
+            fill: white;
+        }
+
+        .music-control.muted svg {
+            opacity: 0.7;
+        }
+
+        .music-control.muted::after {
+            content: "";
+            position: absolute;
+            width: 32px;
+            height: 3px;
+            background: white;
+            transform: rotate(45deg);
+        }
+
+        .loading-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 100;
+            flex-direction: column;
+            color: white;
+            font-size: 1.3em;
+            font-family: 'Playfair Display', serif;
+        }
+
+        .loading-screen.hidden {
+            display: none;
+        }
+
+        .spinner {
+            width: 60px;
+            height: 60px;
+            border: 5px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top-color: #fff;
+            animation: spin 1.5s ease-in-out infinite;
+            margin-bottom: 25px;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .floating-hearts {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 2;
+        }
+
+        .heart {
+            position: absolute;
+            font-size: 20px;
+            opacity: 0;
+            animation: floatHeart 15s linear infinite;
+        }
+
+        @keyframes floatHeart {
+            0% {
+                opacity: 0;
+                transform: translateY(100vh) rotate(0deg);
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 0.7;
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(-100px) rotate(360deg);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .segment h1 {
+                font-size: 2.5em;
+            }
+            
+            .segment p {
+                font-size: 1.2em;
+            }
+            
+            .btn {
+                font-size: 1.1em;
+                padding: 12px 25px;
+            }
+            
+            .music-control {
+                top: 15px;
+                right: 15px;
+                width: 45px;
+                height: 45px;
+            }
+            
+            .music-control svg {
+                width: 22px;
+                height: 22px;
+            }
+            
+            .container {
+                width: 95%;
+                height: 85vh;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 加载屏幕 -->
+    <div class="loading-screen" id="loadingScreen">
+        <div class="spinner"></div>
+        <p>Preparing a special moment for you...</p>
+    </div>
+    
+    <div class="sun"></div>
+    
+    <!-- 云朵 -->
+    <div class="clouds">
+        <div class="cloud"></div>
+        <div class="cloud"></div>
+        <div class="cloud"></div>
+        <div class="cloud"></div>
+    </div>
+    
+    <!-- 星星 -->
+    <div class="stars">
+        <div class="star"></div>
+        <div class="star"></div>
+        <div class="star"></div>
+        <div class="star"></div>
+    </div>
+    
+    <!-- 漂浮的心 -->
+    <div class="floating-hearts" id="floatingHearts"></div>
+    
+    <!-- 音乐控制按钮 -->
+    <div class="music-control" id="musicControl">
+        <svg viewBox="0 0 24 24">
+            <path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/>
+        </svg>
+    </div>
+    
+    <div class="container">
+        <div class="segment active" id="seg1">
+            <h1>My Dearest Chang Sum Yi,</h1>
+            <p>From the moment our paths crossed, my heart knew it had found its home. Every smile you share lights up my world like the first rays of dawn.</p>
+            <button class="btn" onclick="nextSegment(1)">Continue</button>
+        </div>
+
+        <div class="segment" id="seg2">
+            <h1>My Beloved,</h1>
+            <p>I cherish the way your laughter echoes in my soul, the gentle strength in your eyes that makes me feel safe and cherished. You are the melody to my every heartbeat.</p>
+            <button class="btn" onclick="nextSegment(2)">Continue</button>
+        </div>
+
+        <div class="segment" id="seg3">
+            <h1>With All My Heart,</h1>
+            <p>This confession comes from the deepest part of me—sincere, unwavering, and true. I have fallen irrevocably in love with you, and I promise to stand by your side through every joy and storm.</p>
+            <button class="btn" onclick="nextSegment(3)">Continue</button>
+        </div>
+
+        <div class="segment" id="seg4">
+            <h1>Forever Yours,</h1>
+            <p>I dream of our tomorrows woven together—lazy sunsets, whispered dreams, and a lifetime of building memories. Will you let me be the one to walk this beautiful journey with you?</p>
+            <button class="btn agree-btn" onclick="agree()">Yes, I Will ❤️</button>
+        </div>
+        
+        <div class="progress-dots">
+            <div class="dot active" id="dot1" onclick="goToSegment(1)"></div>
+            <div class="dot" id="dot2" onclick="goToSegment(2)"></div>
+            <div class="dot" id="dot3" onclick="goToSegment(3)"></div>
+            <div class="dot" id="dot4" onclick="goToSegment(4)"></div>
+        </div>
+    </div>
+
+    <!-- 音频元素 -->
+    <audio id="bgMusic" loop>
+        <source src="perfect.mp3" type="audio/mpeg">
+        Your browser does not support the audio element.
+    </audio>
+
+    <script>
+        let currentSegment = 1;
+        const totalSegments = 4;
+        let musicStarted = false;
+        const bgMusic = document.getElementById('bgMusic');
+        const musicControl = document.getElementById('musicControl');
+        const loadingScreen = document.getElementById('loadingScreen');
+        const floatingHearts = document.getElementById('floatingHearts');
+
+        // 创建漂浮的心
+        function createFloatingHearts() {
+            for (let i = 0; i < 15; i++) {
+                const heart = document.createElement('div');
+                heart.classList.add('heart');
+                heart.innerHTML = '❤';
+                heart.style.left = Math.random() * 100 + 'vw';
+                heart.style.animationDelay = Math.random() * 15 + 's';
+                heart.style.fontSize = (Math.random() * 15 + 15) + 'px';
+                heart.style.color = `hsl(${Math.random() * 30 + 330}, 100%, 70%)`;
+                floatingHearts.appendChild(heart);
+            }
+        }
+
+        // 页面加载完成后自动播放音乐
+        window.addEventListener('load', function() {
+            // 设置音量
+            bgMusic.volume = 0.4;
+            
+            // 创建漂浮的心
+            createFloatingHearts();
+            
+            // 尝试自动播放音乐
+            const playPromise = bgMusic.play();
+            
+            if (playPromise !== undefined) {
+                playPromise.then(() => {
+                    // 自动播放成功
+                    musicStarted = true;
+                    setTimeout(() => {
+                        loadingScreen.classList.add('hidden');
+                    }, 1500);
+                }).catch(error => {
+                    // 自动播放失败，显示提示
+                    loadingScreen.innerHTML = `
+                        <div class="spinner"></div>
+                        <p>Tap anywhere to begin this special moment</p>
+                    `;
+                    
+                    // 添加点击事件监听器
+                    document.body.addEventListener('click', function initAudio() {
+                        bgMusic.play().then(() => {
+                            musicStarted = true;
+                            loadingScreen.classList.add('hidden');
+                        });
+                        document.body.removeEventListener('click', initAudio);
+                    });
+                });
+            }
+        });
+
+        function nextSegment(current) {
+            const currentEl = document.getElementById(`seg${current}`);
+            const nextEl = document.getElementById(`seg${current + 1}`);
+            
+            // 更新进度点
+            document.querySelectorAll('.dot').forEach((dot, index) => {
+                if (index + 1 === current + 1) {
+                    dot.classList.add('active');
+                } else {
+                    dot.classList.remove('active');
+                }
+            });
+
+            currentEl.classList.remove('active');
+            nextEl.classList.add('active');
+
+            currentSegment++;
+        }
+
+        function goToSegment(segmentNum) {
+            document.querySelectorAll('.segment').forEach(segment => {
+                segment.classList.remove('active');
+            });
+            document.getElementById(`seg${segmentNum}`).classList.add('active');
+            
+            document.querySelectorAll('.dot').forEach((dot, index) => {
+                if (index + 1 === segmentNum) {
+                    dot.classList.add('active');
+                } else {
+                    dot.classList.remove('active');
+                }
+            });
+            
+            currentSegment = segmentNum;
+        }
+
+        function agree() {
+            // 创建心形爆发动画
+            createHeartBurst();
+            
+            // 显示确认消息
+            setTimeout(() => {
+                // 创建更精美的确认对话框
+                const modal = document.createElement('div');
+                modal.style.position = 'fixed';
+                modal.style.top = '0';
+                modal.style.left = '0';
+                modal.style.width = '100%';
+                modal.style.height = '100%';
+                modal.style.backgroundColor = 'rgba(0,0,0,0.8)';
+                modal.style.display = 'flex';
+                modal.style.justifyContent = 'center';
+                modal.style.alignItems = 'center';
+                modal.style.zIndex = '1000';
+                modal.style.flexDirection = 'column';
+                
+                const message = document.createElement('div');
+                message.style.background = 'rgba(255,255,255,0.9)';
+                message.style.padding = '40px';
+                message.style.borderRadius = '20px';
+                message.style.textAlign = 'center';
+                message.style.maxWidth = '80%';
+                message.style.boxShadow = '0 15px 30px rgba(0,0,0,0.3)';
+                
+                const heading = document.createElement('h2');
+                heading.textContent = 'Our Journey Begins!';
+                heading.style.fontFamily = "'Dancing Script', cursive";
+                heading.style.fontSize = '2.5em';
+                heading.style.color = '#ff6b6b';
+                heading.style.marginBottom = '20px';
+                
+                const text = document.createElement('p');
+                text.textContent = 'Thank you for saying yes! Our beautiful adventure together starts now. 💕';
+                text.style.fontSize = '1.3em';
+                text.style.color = '#333';
+                text.style.marginBottom = '30px';
+                
+                const closeBtn = document.createElement('button');
+                closeBtn.textContent = 'Continue to Our Story';
+                closeBtn.style.background = 'linear-gradient(135deg, #ff6b6b, #ee5a24)';
+                closeBtn.style.color = 'white';
+                closeBtn.style.border = 'none';
+                closeBtn.style.padding = '15px 30px';
+                closeBtn.style.borderRadius = '50px';
+                closeBtn.style.fontSize = '1.1em';
+                closeBtn.style.cursor = 'pointer';
+                closeBtn.style.fontFamily = "'Playfair Display', serif";
+                closeBtn.style.transition = 'all 0.3s ease';
+                
+                closeBtn.addEventListener('mouseover', function() {
+                    this.style.transform = 'translateY(-3px)';
+                    this.style.boxShadow = '0 10px 20px rgba(0,0,0,0.2)';
+                });
+                
+                closeBtn.addEventListener('mouseout', function() {
+                    this.style.transform = 'translateY(0)';
+                    this.style.boxShadow = 'none';
+                });
+                
+                closeBtn.addEventListener('click', function() {
+                    document.body.removeChild(modal);
+                });
+                
+                message.appendChild(heading);
+                message.appendChild(text);
+                message.appendChild(closeBtn);
+                modal.appendChild(message);
+                
+                document.body.appendChild(modal);
+            }, 1500);
+        }
+
+        // 创建心形爆发动画
+        function createHeartBurst() {
+            const colors = ['#ff6b6b', '#ee5a24', '#ff9ff3', '#f368e0', '#ff9f43'];
+            
+            for (let i = 0; i < 30; i++) {
+                setTimeout(() => {
+                    const heart = document.createElement('div');
+                    heart.innerHTML = '❤️';
+                    heart.style.position = 'fixed';
+                    heart.style.fontSize = Math.random() * 30 + 20 + 'px';
+                    heart.style.left = '50%';
+                    heart.style.top = '50%';
+                    heart.style.opacity = '0.9';
+                    heart.style.zIndex = '1000';
+                    heart.style.pointerEvents = 'none';
+                    heart.style.color = colors[Math.floor(Math.random() * colors.length)];
+                    heart.style.transform = 'translate(-50%, -50%)';
+                    heart.style.animation = `heartBurst ${Math.random() * 2 + 1}s ease-out forwards`;
+                    
+                    document.body.appendChild(heart);
+                    
+                    // 移除心形元素
+                    setTimeout(() => {
+                        if (heart.parentNode) {
+                            heart.parentNode.removeChild(heart);
+                        }
+                    }, 3000);
+                }, i * 100);
+            }
+            
+            // 添加CSS动画
+            if (!document.querySelector('#heartBurstAnimation')) {
+                const style = document.createElement('style');
+                style.id = 'heartBurstAnimation';
+                style.innerHTML = `
+                    @keyframes heartBurst {
+                        0% { 
+                            transform: translate(-50%, -50%) scale(0.5); 
+                            opacity: 1;
+                        }
+                        100% { 
+                            transform: 
+                                translate(
+                                    calc(-50% + ${Math.random() * 200 - 100}px), 
+                                    calc(-50% + ${Math.random() * 200 - 100}px)
+                                ) 
+                                scale(1.5); 
+                            opacity: 0;
+                        }
+                    }
+                `;
+                document.head.appendChild(style);
+            }
+        }
+
+        // 音乐控制
+        musicControl.addEventListener('click', function() {
+            if (bgMusic.paused) {
+                bgMusic.play();
+                musicControl.classList.remove('muted');
+            } else {
+                bgMusic.pause();
+                musicControl.classList.add('muted');
+            }
+        });
+
+        // 防止滚动/滑动
+        document.addEventListener('touchmove', function(e) { 
+            e.preventDefault(); 
+        }, { passive: false });
+        
+        window.addEventListener('scroll', function(e) { 
+            e.preventDefault(); 
+            window.scrollTo(0, 0);
+        }, { passive: false });
+        
+        // 确保页面不会滚动
+        document.body.style.overflow = 'hidden';
+        document.documentElement.style.overflow = 'hidden';
+    </script>
+</body>
+</html>
